@@ -2,6 +2,7 @@
 #include <filesystem>
 #include <memory>
 #include <format>
+#include <cmath>
 
 #include "GpuSampler.hpp"
 #include "Surface.hpp"
@@ -58,8 +59,8 @@ namespace graphics
 		texture_create_info.width = image_data->w;
 		texture_create_info.height = image_data->h;
 		texture_create_info.layer_count_or_depth = 1;
-		texture_create_info.num_levels = 1;
-		texture_create_info.usage = SDL_GPU_TEXTUREUSAGE_SAMPLER;
+		texture_create_info.num_levels = std::log2(std::max(image_data->w, image_data->h)) + 1;
+		texture_create_info.usage = SDL_GPU_TEXTUREUSAGE_SAMPLER | SDL_GPU_TEXTUREUSAGE_COLOR_TARGET;
 		
 		texture = SDL_CreateGPUTexture(device.get(), &texture_create_info);
 

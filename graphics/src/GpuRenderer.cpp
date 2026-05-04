@@ -315,6 +315,8 @@ std::shared_ptr<graphics::GpuTexture> graphics::GpuRenderer::loadTexture(const S
 	SDL_UploadToGPUTexture(copy_pass, &gpu_texture_transfer_info, &gpu_texture_region, false);
 	SDL_EndGPUCopyPass(copy_pass);
 
+	SDL_GenerateMipmapsForGPUTexture(command_buffer.get(), texture->get());
+
 	return texture;
 }
 

@@ -17,6 +17,9 @@ GpuSampler::GpuSampler(std::shared_ptr<SDL_GPUDevice> device, SDL_GPUFilter gpu_
 	create_info.address_mode_u = address_mode;
 	create_info.address_mode_v = address_mode;
 	create_info.address_mode_w = address_mode;
+	create_info.min_lod = 0.0f;
+	create_info.max_lod = std::numeric_limits<float>::max();
+	create_info.mip_lod_bias = 0.0f;
 
 	if (anisotropy.has_value())
 	{
